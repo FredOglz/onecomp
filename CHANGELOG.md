@@ -14,6 +14,7 @@ Une seule version pour tous les paquets et pour la bibliothèque Figma (voir [AD
 - `@onec/components/hydrate` et `@onec/react/ssr` : rendu serveur (Shadow DOM déclaratif).
 - Démos `apps/gatsby-demo` (génération statique) et `apps/ionic-demo` (Angular + Ionic).
 - `docs/bilan-option-web-components.md` : bilan du test de l'option Web Components.
+- Figma : page Select (présentation, thèmes, composant de 36 variantes, liste et option), 56 variables (sémantiques de champ et `select/*`), icône `circle-alert`. Liens « Design » des stories du Select.
 
 ## [0.1.0] - 2026-11-25
 
