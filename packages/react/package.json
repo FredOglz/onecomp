@@ -14,6 +14,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./ssr": {
+      "types": "./dist/generated/components.server.d.ts",
+      "import": "./dist/generated/components.server.js"
     }
   },
   "sideEffects": false,

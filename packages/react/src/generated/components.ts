@@ -12,7 +12,9 @@ import { createComponent } from '@stencil/react-output-target/runtime';
 import type { Components } from '@onec/components/components';
 import { OnecButton as OnecButtonElement, defineCustomElement as defineOnecButton } from '@onec/components/components/onec-button.js';
 import { OnecIcon as OnecIconElement, defineCustomElement as defineOnecIcon } from '@onec/components/components/onec-icon.js';
-import type { StencilReactComponent } from '@stencil/react-output-target/runtime';
+import { OnecSelect as OnecSelectElement, defineCustomElement as defineOnecSelect } from '@onec/components/components/onec-select.js';
+import type { SelectChangeDetail, OnecSelectCustomEvent } from '@onec/components';
+import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type OnecButtonEvents = NonNullable<unknown>;
 
@@ -34,4 +36,21 @@ export const OnecIcon: StencilReactComponent<OnecIconElement, OnecIconEvents, Co
     react: React,
     events: {} as OnecIconEvents,
     defineCustomElement: defineOnecIcon,
+});
+
+export type OnecSelectEvents = {
+  onOnecChange: EventName<OnecSelectCustomEvent<SelectChangeDetail>>,
+  onOnecBlur: EventName<OnecSelectCustomEvent<void>>
+};
+
+export const OnecSelect: StencilReactComponent<OnecSelectElement, OnecSelectEvents, Components.OnecSelect> = /*@__PURE__*/ createComponent<OnecSelectElement, OnecSelectEvents, Components.OnecSelect>({
+    tagName: 'onec-select',
+    elementClass: OnecSelectElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onOnecChange: 'onecChange',
+      onOnecBlur: 'onecBlur'
+    } as OnecSelectEvents,
+    defineCustomElement: defineOnecSelect,
 });

@@ -7,8 +7,10 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonColor, ButtonSize, ButtonType, ButtonVariant } from "./components/onec-button/onec-button";
 import { IconName } from "@onec/icons";
+import { SelectChangeDetail, SelectOption, SelectSize } from "./components/onec-select/onec-select";
 export { ButtonColor, ButtonSize, ButtonType, ButtonVariant } from "./components/onec-button/onec-button";
 export { IconName } from "@onec/icons";
+export { SelectChangeDetail, SelectOption, SelectSize } from "./components/onec-select/onec-select";
 export namespace Components {
     /**
      * Déclenche une action dans la page : envoyer un formulaire, ouvrir une fenêtre, confirmer un choix.
@@ -75,6 +77,74 @@ export namespace Components {
          */
         "size": 'small' | 'medium' | 'large';
     }
+    /**
+     * Choisit une valeur dans une liste courte et fermée, dans un formulaire.
+     * Pattern ARIA « Select-Only Combobox ». Contrat : `docs/contracts/select.md`.
+     * Les options viennent de la propriété `options` ou, à défaut, des enfants `<option>`.
+     */
+    interface OnecSelect {
+        "checkValidity": () => Promise<boolean>;
+        /**
+          * Désactive le champ.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message d'erreur. Sans lui, le message natif du navigateur.
+         */
+        "errorText"?: string;
+        /**
+          * Texte d'aide sous le champ.
+         */
+        "helperText"?: string;
+        /**
+          * Force l'état invalide (validation pilotée par l'application).
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Libellé visible. Obligatoire. Un `<label for>` externe est recopié en secours, mais ne suit pas ses modifications : préférer cette propriété.
+         */
+        "label"?: string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Options. À défaut, le composant lit ses enfants `<option>`.
+         */
+        "options"?: SelectOption[];
+        /**
+          * Texte affiché quand aucune valeur n'est choisie.
+         */
+        "placeholder"?: string;
+        "reportValidity": () => Promise<boolean>;
+        /**
+          * Une valeur est obligatoire.
+          * @default false
+         */
+        "required": boolean;
+        "setFocus": () => Promise<void>;
+        /**
+          * Hauteur : 32, 40 ou 48 px.
+          * @default 'medium'
+         */
+        "size": SelectSize;
+        /**
+          * Qui affiche l'erreur. `auto` : le composant, après soumission ou perte de focus. `manual` : seulement `invalid`, posé par l'application (Reactive Forms, React Hook Form…), qui possède alors l'état « touché ».
+          * @default 'auto'
+         */
+        "validation": 'auto' | 'manual';
+        /**
+          * Valeur choisie. Chaîne vide : aucune valeur.
+          * @default ''
+         */
+        "value": string;
+    }
+}
+export interface OnecSelectCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLOnecSelectElement;
 }
 declare global {
     /**
@@ -99,9 +169,33 @@ declare global {
         prototype: HTMLOnecIconElement;
         new (): HTMLOnecIconElement;
     };
+    interface HTMLOnecSelectElementEventMap {
+        "onecChange": SelectChangeDetail;
+        "onecBlur": void;
+    }
+    /**
+     * Choisit une valeur dans une liste courte et fermée, dans un formulaire.
+     * Pattern ARIA « Select-Only Combobox ». Contrat : `docs/contracts/select.md`.
+     * Les options viennent de la propriété `options` ou, à défaut, des enfants `<option>`.
+     */
+    interface HTMLOnecSelectElement extends Components.OnecSelect, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLOnecSelectElementEventMap>(type: K, listener: (this: HTMLOnecSelectElement, ev: OnecSelectCustomEvent<HTMLOnecSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLOnecSelectElementEventMap>(type: K, listener: (this: HTMLOnecSelectElement, ev: OnecSelectCustomEvent<HTMLOnecSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLOnecSelectElement: {
+        prototype: HTMLOnecSelectElement;
+        new (): HTMLOnecSelectElement;
+    };
     interface HTMLElementTagNameMap {
         "onec-button": HTMLOnecButtonElement;
         "onec-icon": HTMLOnecIconElement;
+        "onec-select": HTMLOnecSelectElement;
     }
 }
 declare namespace LocalJSX {
@@ -176,6 +270,79 @@ declare namespace LocalJSX {
          */
         "size"?: 'small' | 'medium' | 'large';
     }
+    /**
+     * Choisit une valeur dans une liste courte et fermée, dans un formulaire.
+     * Pattern ARIA « Select-Only Combobox ». Contrat : `docs/contracts/select.md`.
+     * Les options viennent de la propriété `options` ou, à défaut, des enfants `<option>`.
+     */
+    interface OnecSelect {
+        /**
+          * Désactive le champ.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message d'erreur. Sans lui, le message natif du navigateur.
+         */
+        "errorText"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Texte d'aide sous le champ.
+         */
+        "helperText"?: string;
+        /**
+          * Force l'état invalide (validation pilotée par l'application).
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Libellé visible. Obligatoire. Un `<label for>` externe est recopié en secours, mais ne suit pas ses modifications : préférer cette propriété.
+         */
+        "label"?: string;
+        /**
+          * Nom envoyé avec le formulaire.
+         */
+        "name"?: string;
+        /**
+          * Le champ a perdu le focus.
+         */
+        "onOnecBlur"?: (event: OnecSelectCustomEvent<void>) => void;
+        /**
+          * L'utilisateur a choisi une valeur. Jamais émis quand `value` change par le code. Annulable : `preventDefault()` rétablit la valeur précédente (usage contrôlé en React).
+         */
+        "onOnecChange"?: (event: OnecSelectCustomEvent<SelectChangeDetail>) => void;
+        /**
+          * Options. À défaut, le composant lit ses enfants `<option>`.
+         */
+        "options"?: SelectOption[];
+        /**
+          * Texte affiché quand aucune valeur n'est choisie.
+         */
+        "placeholder"?: string;
+        /**
+          * Une valeur est obligatoire.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Hauteur : 32, 40 ou 48 px.
+          * @default 'medium'
+         */
+        "size"?: SelectSize;
+        /**
+          * Qui affiche l'erreur. `auto` : le composant, après soumission ou perte de focus. `manual` : seulement `invalid`, posé par l'application (Reactive Forms, React Hook Form…), qui possède alors l'état « touché ».
+          * @default 'auto'
+         */
+        "validation"?: 'auto' | 'manual';
+        /**
+          * Valeur choisie. Chaîne vide : aucune valeur.
+          * @default ''
+         */
+        "value"?: string;
+    }
 
     interface OnecButtonAttributes {
         "variant": ButtonVariant;
@@ -192,10 +359,24 @@ declare namespace LocalJSX {
         "size": 'small' | 'medium' | 'large';
         "label": string;
     }
+    interface OnecSelectAttributes {
+        "label": string;
+        "value": string;
+        "placeholder": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "invalid": boolean;
+        "errorText": string;
+        "helperText": string;
+        "validation": 'auto' | 'manual';
+        "size": SelectSize;
+    }
 
     interface IntrinsicElements {
         "onec-button": Omit<OnecButton, keyof OnecButtonAttributes> & { [K in keyof OnecButton & keyof OnecButtonAttributes]?: OnecButton[K] } & { [K in keyof OnecButton & keyof OnecButtonAttributes as `attr:${K}`]?: OnecButtonAttributes[K] } & { [K in keyof OnecButton & keyof OnecButtonAttributes as `prop:${K}`]?: OnecButton[K] };
         "onec-icon": Omit<OnecIcon, keyof OnecIconAttributes> & { [K in keyof OnecIcon & keyof OnecIconAttributes]?: OnecIcon[K] } & { [K in keyof OnecIcon & keyof OnecIconAttributes as `attr:${K}`]?: OnecIconAttributes[K] } & { [K in keyof OnecIcon & keyof OnecIconAttributes as `prop:${K}`]?: OnecIcon[K] } & OneOf<"name", OnecIcon["name"], OnecIconAttributes["name"]>;
+        "onec-select": Omit<OnecSelect, keyof OnecSelectAttributes> & { [K in keyof OnecSelect & keyof OnecSelectAttributes]?: OnecSelect[K] } & { [K in keyof OnecSelect & keyof OnecSelectAttributes as `attr:${K}`]?: OnecSelectAttributes[K] } & { [K in keyof OnecSelect & keyof OnecSelectAttributes as `prop:${K}`]?: OnecSelect[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -214,6 +395,12 @@ declare module "@stencil/core" {
              * (c'est ce que fait `<onec-button>`).
              */
             "onec-icon": LocalJSX.IntrinsicElements["onec-icon"] & JSXBase.HTMLAttributes<HTMLOnecIconElement>;
+            /**
+             * Choisit une valeur dans une liste courte et fermée, dans un formulaire.
+             * Pattern ARIA « Select-Only Combobox ». Contrat : `docs/contracts/select.md`.
+             * Les options viennent de la propriété `options` ou, à défaut, des enfants `<option>`.
+             */
+            "onec-select": LocalJSX.IntrinsicElements["onec-select"] & JSXBase.HTMLAttributes<HTMLOnecSelectElement>;
         }
     }
 }

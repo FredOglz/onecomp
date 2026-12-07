@@ -1,0 +1,173 @@
+// <onec-select> : ne lit que les tokens composant `--onec-select-*` (voir ADR 0003).
+
+$sizes: small, medium, large;
+
+:host {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--onec-select-gap);
+  min-inline-size: 12rem;
+  font-family: var(--onec-select-font-family);
+  line-height: var(--onec-select-line-height);
+  vertical-align: top;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+@each $size in $sizes {
+  :host([size='#{$size}']) {
+    --_height: var(--onec-select-height-#{$size});
+    --_padding-x: var(--onec-select-padding-x-#{$size});
+    --_font-size: var(--onec-select-font-size-#{$size});
+    --onec-icon-size: var(--onec-select-icon-size-#{$size});
+  }
+}
+
+.label {
+  color: var(--onec-select-color-label);
+  font-size: var(--_font-size);
+  font-weight: var(--onec-select-label-font-weight);
+  cursor: default;
+}
+
+.trigger {
+  --_border: var(--onec-select-color-field-border);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--onec-select-gap);
+  min-block-size: var(--_height);
+  padding-inline: calc(var(--_padding-x) - var(--onec-select-border-width));
+  border: var(--onec-select-border-width) solid var(--_border);
+  border-radius: var(--onec-select-border-radius);
+  background: var(--onec-select-color-field-background);
+  color: var(--onec-select-color-field-foreground);
+  font-size: var(--_font-size);
+  font-weight: var(--onec-select-font-weight);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+
+  &:hover {
+    --_border: var(--onec-select-color-field-border-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--onec-select-focus-ring-width) solid var(--onec-select-focus-ring-color);
+    outline-offset: var(--onec-select-focus-ring-offset);
+  }
+}
+
+:host(.is-invalid) .trigger {
+  --_border: var(--onec-select-color-field-border-invalid);
+}
+
+.trigger[aria-disabled='true'] {
+  --_border: var(--onec-select-color-field-border-disabled);
+
+  background: var(--onec-select-color-field-background-disabled);
+  color: var(--onec-select-color-field-foreground-disabled);
+  cursor: not-allowed;
+}
+
+.value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--onec-select-color-field-placeholder);
+}
+
+.trigger[aria-disabled='true'] .placeholder {
+  color: inherit;
+}
+
+.chevron {
+  flex: none;
+  transition: transform 120ms ease;
+}
+
+:host(.is-open) .chevron {
+  transform: rotate(180deg);
+}
+
+// La liste est un popover : couche supérieure, hors de tout overflow et z-index.
+// On remet à zéro les styles par défaut du navigateur ; Floating UI pose top/left.
+.listbox {
+  --_list-offset: var(--onec-select-list-offset);
+  --_list-max-height: var(--onec-select-list-max-height);
+
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--onec-select-list-offset) 0;
+  overflow-y: auto;
+  max-block-size: var(--onec-select-list-max-height);
+  border: var(--onec-select-border-width) solid var(--onec-select-color-list-border);
+  border-radius: var(--onec-select-list-radius);
+  background: var(--onec-select-color-list-background);
+  color: var(--onec-select-color-option-foreground);
+  font-family: var(--onec-select-font-family);
+  font-size: var(--_font-size);
+  line-height: var(--onec-select-line-height);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--onec-select-gap);
+  min-block-size: var(--_height);
+  padding-inline: var(--_padding-x);
+  cursor: pointer;
+
+  &.active {
+    background: var(--onec-select-color-option-background-hover);
+  }
+
+  &.selected {
+    background: var(--onec-select-color-option-background-selected);
+  }
+
+  &[aria-disabled='true'] {
+    color: var(--onec-select-color-option-foreground-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.option-label {
+  flex: 1;
+}
+
+.check {
+  color: var(--onec-select-color-option-indicator);
+}
+
+// Option à la fois active (clavier) et choisie : un contour la distingue.
+.option.active.selected {
+  box-shadow: inset 3px 0 0 var(--onec-select-color-option-indicator);
+}
+
+.helper {
+  color: var(--onec-select-color-helper);
+  font-size: var(--onec-select-font-size-small);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--onec-select-gap);
+  color: var(--onec-select-color-error);
+  font-size: var(--onec-select-font-size-small);
+  --onec-icon-size: var(--onec-select-icon-size-small);
+
+  &[hidden] {
+    display: none;
+  }
+}

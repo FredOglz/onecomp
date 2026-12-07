@@ -11,7 +11,8 @@
   "collection": "dist/collection/collection-manifest.json",
   "files": [
     "dist",
-    "loader"
+    "loader",
+    "hydrate"
   ],
   "exports": {
     ".": {
@@ -31,6 +32,11 @@
     "./components/*": {
       "types": "./dist/components/*.d.ts",
       "import": "./dist/components/*"
+    },
+    "./hydrate": {
+      "types": "./hydrate/index.d.ts",
+      "import": "./hydrate/index.mjs",
+      "require": "./hydrate/index.js"
     }
   },
   "scripts": {
@@ -42,6 +48,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
     "@onec/icons": "workspace:*",
     "@onec/tokens": "workspace:*"
   },
