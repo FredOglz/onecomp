@@ -14,10 +14,11 @@
     "./json/*": "./dist/json/*.json",
     "./scss/*": "./dist/scss/_*.scss",
     "./src/*": "./src/*",
-    "./figma": "./dist/figma/variables.json"
+    "./figma": "./dist/figma/variables.json",
+    "./ionic": "./dist/css/ionic.css"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/figma.mjs",
+    "build": "node scripts/build.mjs && node scripts/figma.mjs && node scripts/ionic.mjs",
     "test": "node scripts/check.mjs"
   },
   "devDependencies": {

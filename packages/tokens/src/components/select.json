@@ -1,0 +1,174 @@
+{
+  "select": {
+    "height": {
+      "$type": "dimension",
+      "small": {
+        "$value": "{size.control.small}"
+      },
+      "medium": {
+        "$value": "{size.control.medium}"
+      },
+      "large": {
+        "$value": "{size.control.large}"
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "small": {
+        "$value": "{space.control.padding-x.small}"
+      },
+      "medium": {
+        "$value": "{space.control.padding-x.medium}"
+      },
+      "large": {
+        "$value": "{space.control.padding-x.large}"
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "small": {
+        "$value": "{font.size.control.small}"
+      },
+      "medium": {
+        "$value": "{font.size.control.medium}"
+      },
+      "large": {
+        "$value": "{font.size.control.large}"
+      }
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "small": {
+        "$value": "{size.icon.small}"
+      },
+      "medium": {
+        "$value": "{size.icon.medium}"
+      },
+      "large": {
+        "$value": "{size.icon.large}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2}"
+    },
+    "border-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.control}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{font.family.base}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.body}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.strong}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{font.line-height.control}"
+    },
+    "focus-ring": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.ring.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.ring.offset}"
+      }
+    },
+    "list": {
+      "max-height": {
+        "$type": "dimension",
+        "$value": "{size.overlay.max-height}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{space.overlay.offset}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}"
+      }
+    },
+    "color": {
+      "$type": "color",
+      "field": {
+        "background": {
+          "$value": "{color.surface.default}"
+        },
+        "foreground": {
+          "$value": "{color.text.default}"
+        },
+        "placeholder": {
+          "$value": "{color.text.subtle}"
+        },
+        "border": {
+          "$value": "{color.border.field}"
+        },
+        "border-hover": {
+          "$value": "{color.border.field-hover}"
+        },
+        "border-invalid": {
+          "$value": "{color.feedback.error.border}"
+        },
+        "background-disabled": {
+          "$value": "{color.fill.disabled}"
+        },
+        "foreground-disabled": {
+          "$value": "{color.text.disabled}"
+        },
+        "border-disabled": {
+          "$value": "{color.border.disabled}"
+        }
+      },
+      "label": {
+        "$value": "{color.text.default}"
+      },
+      "helper": {
+        "$value": "{color.text.subtle}"
+      },
+      "error": {
+        "$value": "{color.feedback.error.text}"
+      },
+      "list": {
+        "background": {
+          "$value": "{color.surface.raised}"
+        },
+        "border": {
+          "$value": "{color.border.field}"
+        }
+      },
+      "option": {
+        "foreground": {
+          "$value": "{color.text.default}"
+        },
+        "background-hover": {
+          "$value": "{color.hover.fill}"
+        },
+        "background-selected": {
+          "$value": "{color.selection.fill}"
+        },
+        "indicator": {
+          "$value": "{color.selection.indicator}"
+        },
+        "foreground-disabled": {
+          "$value": "{color.text.disabled}"
+        }
+      }
+    }
+  }
+}
