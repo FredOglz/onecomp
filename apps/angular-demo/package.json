@@ -10,6 +10,7 @@
     "@angular/common": "22.3.0",
     "@angular/compiler": "22.3.0",
     "@angular/core": "22.3.0",
+    "@angular/forms": "22.3.0",
     "@angular/platform-browser": "22.3.0",
     "@onec/angular": "workspace:*",
     "rxjs": "^7.8.2",

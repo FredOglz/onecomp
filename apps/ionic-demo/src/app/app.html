@@ -1,0 +1,93 @@
+<ion-app>
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Rendez-vous</ion-title>
+      <ion-buttons slot="end">
+        <ion-button id="brand" (click)="toggleBrand()">{{ brand().toUpperCase() }}</ion-button>
+        <ion-button id="theme" (click)="toggleTheme()"
+          >{{ scheme() === 'light' ? 'Sombre' : 'Clair' }}</ion-button
+        >
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <form class="form" [formGroup]="form" (ngSubmit)="send()">
+      <ion-list>
+        <ion-item>
+          <ion-input
+            formControlName="name"
+            label="Nom (composant Ionic)"
+            labelPlacement="stacked"
+          ></ion-input>
+        </ion-item>
+      </ion-list>
+
+      <onec-select
+        id="city"
+        formControlName="city"
+        label="Ville (composant onec)"
+        placeholder="Choisir une ville"
+        [options]="cities"
+        [required]="true"
+        validation="manual"
+        [invalid]="form.controls.city.invalid && form.controls.city.touched"
+        errorText="Choisissez une ville."
+      ></onec-select>
+
+      <div class="row">
+        <onec-button
+          type="button"
+          variant="outlined"
+          color="neutral"
+          id="open-modal"
+          (click)="modalOpen.set(true)"
+        >
+          Choisir un créneau
+        </onec-button>
+        <span id="slot-value">{{ form.controls.slot.value || 'Aucun créneau' }}</span>
+      </div>
+
+      <div class="row">
+        <onec-button type="submit" id="submit">Valider (onec)</onec-button>
+        <ion-button type="button" color="primary" (click)="send()">Valider (Ionic)</ion-button>
+      </div>
+    </form>
+    <p class="state" id="sent">{{ sent() }}</p>
+    <!-- Contenu long : la liste du Select doit suivre le défilement de ion-content -->
+    <div class="filler"></div>
+
+    <ion-modal
+      [isOpen]="modalOpen()"
+      (didDismiss)="modalOpen.set(false)"
+      [initialBreakpoint]="0.5"
+      [breakpoints]="[0, 0.5, 1]"
+    >
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Créneau</ion-title>
+            <ion-buttons slot="end">
+              <ion-button id="close-modal" (click)="modalOpen.set(false)">Fermer</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+          <div [formGroup]="form">
+            <onec-select
+              id="slot"
+              formControlName="slot"
+              label="Créneau de rappel"
+              placeholder="Choisir un créneau"
+              [options]="slots"
+              [required]="true"
+              validation="manual"
+              [invalid]="form.controls.slot.invalid && form.controls.slot.touched"
+              errorText="Choisissez un créneau."
+            ></onec-select>
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+  </ion-content>
+</ion-app>

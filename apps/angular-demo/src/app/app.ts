@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { OnecButton, OnecIcon } from '@onec/angular';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { OnecButton, OnecIcon, OnecSelect, SelectValueAccessor } from '@onec/angular';
 
 @Component({
   selector: 'app-root',
-  imports: [OnecButton, OnecIcon],
+  imports: [OnecButton, OnecIcon, OnecSelect, SelectValueAccessor, ReactiveFormsModule],
   templateUrl: './app.html',
 })
 export class App {
@@ -22,6 +23,32 @@ export class App {
   readonly scheme = signal<'light' | 'dark'>('light');
   readonly saving = signal(false);
   readonly result = signal('');
+
+  readonly cities = [
+    { value: 'lyon', label: 'Lyon' },
+    { value: 'lille', label: 'Lille' },
+    { value: 'nantes', label: 'Nantes' },
+    { value: 'paris', label: 'Paris' },
+  ];
+  // Reactive Forms : le Select est lié par formControlName grâce au value accessor généré.
+  readonly delivery = inject(FormBuilder).nonNullable.group({
+    city: ['', Validators.required],
+  });
+  readonly sent = signal('');
+
+  get city() {
+    return this.delivery.controls.city;
+  }
+
+  send() {
+    this.delivery.markAllAsTouched();
+    if (this.delivery.valid) this.sent.set(JSON.stringify(this.delivery.getRawValue()));
+  }
+
+  toggleDisabled() {
+    if (this.city.disabled) this.city.enable();
+    else this.city.disable();
+  }
 
   toggleBrand() {
     this.brand.update((b) => (b === 'b2c' ? 'b2b' : 'b2c'));
