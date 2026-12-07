@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { figmaDesign } from '../../../.storybook/figma';
 
 // Stories du Select (expérimental). Elles servent aussi de pages de test aux specs Playwright
 // (e2e/select.*.spec.ts) : formulaire natif, liste dans un conteneur coupé, près du bord, 4 thèmes.
@@ -58,6 +59,7 @@ const meta: Meta<Args> = {
   title: 'Expérimental/Select',
   id: 'experimental-select',
   render: (args) => html`<div class="onec-stage">${select(args)}</div>`,
+  parameters: { design: figmaDesign('selectComponentSet') },
   args: {
     label: 'Ville',
     placeholder: 'Choisir une ville',
@@ -84,7 +86,7 @@ export const Invalid: Story = {
 
 /** Les états dans les 4 thèmes, liste ouverte en bas (tests visuels et axe). */
 export const AllThemes: Story = {
-  parameters: { themes: 'all' },
+  parameters: { themes: 'all', design: figmaDesign('selectThemes') },
   render: () => html`
     ${themes.map(
       ([brand, theme]) => html`

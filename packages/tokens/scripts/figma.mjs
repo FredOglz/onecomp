@@ -29,6 +29,7 @@ const sources = {
   light: flatten(await read('scheme/light.json')),
   dark: flatten(await read('scheme/dark.json')),
   button: flatten(await read('components/button.json')),
+  select: flatten(await read('components/select.json')),
 };
 
 // Collections et modes (ADR 0003). Les sémantiques non thémés (tailles, espacements de contrôle)
@@ -43,7 +44,7 @@ const collections = [
       Dark: { ...sources.semantic, ...sources.dark },
     },
   },
-  { name: 'Components', modes: { Default: sources.button } },
+  { name: 'Components', modes: { Default: { ...sources.button, ...sources.select } } },
 ];
 
 const figmaName = (path) => path.replaceAll('.', '/');
@@ -91,13 +92,14 @@ function scopes(path, type) {
     if (/(background|fill|surface)/.test(path)) return ['FRAME_FILL', 'SHAPE_FILL'];
     if (/(foreground|text|on-fill)/.test(path)) return ['TEXT_FILL', 'SHAPE_FILL'];
     if (/(border|ring)/.test(path)) return ['STROKE_COLOR'];
+    if (/(placeholder|label|helper|error)/.test(path)) return ['TEXT_FILL', 'SHAPE_FILL'];
     return ['ALL_FILLS', 'STROKE_COLOR'];
   }
   if (/radius/.test(path)) return ['CORNER_RADIUS'];
   if (/border-width|ring\.(width|offset)|focus-ring\.(width|offset)/.test(path))
     return ['STROKE_FLOAT'];
   if (/(height|size\.)/.test(path)) return ['WIDTH_HEIGHT'];
-  if (/(space|padding|gap)/.test(path)) return ['GAP'];
+  if (/(space|padding|gap|offset)/.test(path)) return ['GAP'];
   return ['ALL_SCOPES'];
 }
 
