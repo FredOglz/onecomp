@@ -1,5 +1,5 @@
 // Contrôles bloquants des tokens : convention de nommage et contrastes AA dans les 4 thèmes.
-// Voir docs/adr/0003-tokens-et-themes.md et docs/contracts/button.md (section 7).
+// Voir docs/adr/0003-tokens-et-themes.md et docs/contracts/button.md et select.md (section 7).
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { wcagContrast, parse, formatHex } from 'culori';
@@ -72,6 +72,34 @@ for (const theme of ['b2c-light', 'b2c-dark', 'b2b-light', 'b2b-dark']) {
         check(`button ${v} ${c} : bordure`, over(tok.border.default, surface), surface, UI_MIN);
     }
   check('anneau de focus', t.button['focus-ring'].color, surface, UI_MIN);
+
+  // Select : texte du champ, de la liste et des options sur leurs fonds, bordures du champ (1.4.11).
+  const sel = t.select.color;
+  const list = sel.list.background;
+  check('select : valeur', sel.field.foreground, sel.field.background, TEXT_MIN);
+  check('select : placeholder', sel.field.placeholder, sel.field.background, TEXT_MIN);
+  check('select : libellé', sel.label, surface, TEXT_MIN);
+  check('select : aide', sel.helper, surface, TEXT_MIN);
+  check('select : erreur', sel.error, surface, TEXT_MIN);
+  check('select : bordure', sel.field.border, surface, UI_MIN);
+  check('select : bordure survol', sel.field['border-hover'], surface, UI_MIN);
+  check('select : bordure invalide', sel.field['border-invalid'], surface, UI_MIN);
+  check('select : bordure de la liste', sel.list.border, list, UI_MIN);
+  check('select : option', sel.option.foreground, list, TEXT_MIN);
+  check(
+    'select : option survolée',
+    sel.option.foreground,
+    sel.option['background-hover'],
+    TEXT_MIN,
+  );
+  check(
+    'select : option choisie',
+    sel.option.foreground,
+    sel.option['background-selected'],
+    TEXT_MIN,
+  );
+  check('select : coche', sel.option.indicator, sel.option['background-selected'], UI_MIN);
+  check('select : anneau de focus', t.select['focus-ring'].color, surface, UI_MIN);
 }
 
 const report = [

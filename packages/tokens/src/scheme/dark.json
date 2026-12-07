@@ -4,6 +4,9 @@
     "surface": {
       "default": {
         "$value": "{color.palette.slate.950}"
+      },
+      "raised": {
+        "$value": "{color.palette.slate.900}"
       }
     },
     "text": {
@@ -12,6 +15,9 @@
       },
       "disabled": {
         "$value": "{color.palette.slate.600}"
+      },
+      "subtle": {
+        "$value": "{color.palette.slate.400}"
       }
     },
     "fill": {
@@ -22,6 +28,12 @@
     "border": {
       "disabled": {
         "$value": "{color.palette.slate.700}"
+      },
+      "field": {
+        "$value": "{color.palette.slate.400}"
+      },
+      "field-hover": {
+        "$value": "{color.palette.slate.200}"
       }
     },
     "focus": {
@@ -211,6 +223,29 @@
         "border": {
           "$value": "{color.palette.blue.400}"
         }
+      }
+    },
+    "feedback": {
+      "error": {
+        "text": {
+          "$value": "{color.palette.red.300}"
+        },
+        "border": {
+          "$value": "{color.palette.red.400}"
+        }
+      }
+    },
+    "selection": {
+      "fill": {
+        "$value": "{brand.primary.900}"
+      },
+      "indicator": {
+        "$value": "{brand.primary.300}"
+      }
+    },
+    "hover": {
+      "fill": {
+        "$value": "{color.palette.slate.800}"
       }
     }
   }

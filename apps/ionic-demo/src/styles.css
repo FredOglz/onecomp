@@ -1,0 +1,28 @@
+/* Les tokens onec (tokens.css) et le thème Ionic généré depuis les mêmes tokens (ionic.css)
+   sont chargés dans angular.json. data-brand et data-theme sont posés sur <body>. */
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.form onec-select {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.state {
+  padding: 0 16px;
+  font-size: 0.875rem;
+}
+
+.filler {
+  height: 900px;
+  margin: 16px;
+  border: 1px dashed var(--ion-border-color);
+}

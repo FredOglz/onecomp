@@ -9,6 +9,11 @@ Une seule version pour tous les paquets et pour la bibliothèque Figma (voir [AD
 - Storybook : code de chaque exemple en React, Angular ou HTML (onglets, choix mémorisé, mis à jour par les contrôles), panneau « Design » avec la maquette Figma de chaque story et liens « Ouvrir dans Figma ».
 - Storybook : parcours « Démarrer » par profil (designers, React, Angular, HTML), section « Design tokens » (couleurs, typographie, espacements, tokens du Button, usage, lien avec les variables Figma) lue directement dans `@onec/tokens`.
 - Storybook : matrice variantes × couleurs × états, dans un thème ou les quatre.
+- `onec-select` (expérimental) : liste déroulante de formulaire (pattern APG Select-Only Combobox), associée aux formulaires, value accessor Angular, liste en couche supérieure (Popover + Floating UI). Contrat `docs/contracts/select.md`.
+- `@onec/tokens` : tokens du Select et sémantiques de champ, 56 contrôles de contraste en plus ; thème Ionic généré (`@onec/tokens/ionic`).
+- `@onec/components/hydrate` et `@onec/react/ssr` : rendu serveur (Shadow DOM déclaratif).
+- Démos `apps/gatsby-demo` (génération statique) et `apps/ionic-demo` (Angular + Ionic).
+- `docs/bilan-option-web-components.md` : bilan du test de l'option Web Components.
 
 ## [0.1.0] - 2026-11-25
 

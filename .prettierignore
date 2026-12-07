@@ -10,3 +10,6 @@ packages/angular/src/generated
 storybook-static
 test-results
 playwright-report
+hydrate
+.cache
+public

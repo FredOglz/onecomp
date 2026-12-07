@@ -1,0 +1,36 @@
+<div data-brand="b2c" data-theme="light">
+  <h1>Demande de rappel</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <onec-select
+      formControlName="motif"
+      name="motif"
+      label="Motif"
+      placeholder="Choisir un motif"
+      required
+      validation="manual"
+      [options]="motifs"
+      [invalid]="motif.invalid && motif.touched"
+      errorText="Choisissez un motif."
+    ></onec-select>
+
+    <onec-select
+      formControlName="creneau"
+      name="creneau"
+      label="Créneau"
+      [options]="creneaux"
+    ></onec-select>
+
+    <onec-button type="submit" variant="contained" color="primary">Envoyer</onec-button>
+    <onec-button type="button" variant="outlined" color="neutral" (click)="onReset()">
+      Réinitialiser
+    </onec-button>
+  </form>
+
+  @if (submitted) {
+    <section aria-live="polite">
+      <h2>Valeurs envoyées</h2>
+      <pre>{{ submitted | json }}</pre>
+    </section>
+  }
+</div>

@@ -19,6 +19,43 @@
   </section>
 
   <section>
+    <h2>Reactive Forms</h2>
+    <form class="form" [formGroup]="delivery" (ngSubmit)="send()">
+      <onec-select
+        id="ng-city"
+        formControlName="city"
+        label="Ville de livraison"
+        placeholder="Choisir une ville"
+        [options]="cities"
+        [required]="true"
+        validation="manual"
+        [invalid]="city.invalid && city.touched"
+        errorText="Choisissez une ville."
+      ></onec-select>
+      <onec-button type="submit">Valider</onec-button>
+      <onec-button
+        type="button"
+        variant="outlined"
+        color="neutral"
+        (click)="city.setValue('paris')"
+      >
+        Forcer Paris
+      </onec-button>
+      <onec-button type="button" variant="outlined" color="neutral" (click)="toggleDisabled()">
+        Activer / désactiver
+      </onec-button>
+      <onec-button type="button" variant="ghost" color="neutral" (click)="delivery.reset()">
+        Réinitialiser
+      </onec-button>
+    </form>
+    <p id="ng-state">
+      Valeur : {{ city.value || '(vide)' }} · {{ city.status }} · {{ city.touched ? 'touché' : 'non
+      touché' }}
+    </p>
+    <p id="ng-sent">{{ sent() }}</p>
+  </section>
+
+  <section>
     <h2>Formulaire</h2>
     <form class="form" (submit)="onSubmit($event)">
       <label>Immatriculation <input name="plate" value="AB-123-CD" /></label>

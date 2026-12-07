@@ -20,6 +20,9 @@ export const config: Config = {
       outDir: '../react/src/generated',
       stencilPackageName: '@onec/components',
       customElementsDir: 'components',
+      // Rendu serveur : les wrappers rendent le Shadow DOM déclaratif via le module hydrate.
+      hydrateModule: '@onec/components/hydrate',
+      clientModule: '@onec/react',
     }),
     angularOutputTarget({
       componentCorePackage: '@onec/components',
@@ -27,7 +30,18 @@ export const config: Config = {
       customElementsDir: 'components',
       directivesProxyFile: '../angular/src/generated/proxies.ts',
       directivesArrayFile: '../angular/src/generated/index.ts',
+      // Value accessor généré : formControlName, [formControl] et ngModel sur <onec-select>.
+      valueAccessorConfigs: [
+        {
+          elementSelectors: ['onec-select'],
+          event: 'onecChange',
+          targetAttr: 'value',
+          type: 'select',
+        },
+      ],
     }),
+    // Rendu serveur (Gatsby, SSG) : renderToString() produit le HTML et le Shadow DOM déclaratif.
+    { type: 'dist-hydrate-script', dir: 'hydrate' },
     { type: 'docs-readme', footer: '' },
     { type: 'docs-json', file: 'dist/docs.json' },
     // Données pour l'éditeur (VS Code) : complétion des balises et attributs onec-*.

@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 48px 24px;
+  background: var(--onec-color-surface-default);
+  color: var(--onec-color-text-default);
+  font-family: var(--onec-font-family-sans);
+}
+
+.hero {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}

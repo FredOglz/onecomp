@@ -7,11 +7,13 @@ import '@onec/tokens/css';
 // Éléments autonomes (dist-custom-elements) : le chargement paresseux de Stencil ne passe pas le bundling de Vite.
 import { defineCustomElement as defineButton } from '../dist/components/onec-button.js';
 import { defineCustomElement as defineIcon } from '../dist/components/onec-icon.js';
+import { defineCustomElement as defineSelect } from '../dist/components/onec-select.js';
 import './preview.css';
 import './docs.css';
 
 defineButton();
 defineIcon();
+defineSelect();
 
 const preview: Preview = {
   globalTypes: {

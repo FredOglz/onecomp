@@ -4,18 +4,19 @@ Instructions pour les agents IA (et les humains) qui utilisent ou modifient ce d
 
 ## Le projet
 
-Un design system réduit à un composant, le Button, construit de bout en bout : contrat, tokens, code, tests, documentation, Figma, publication. Le code décide, Figma reçoit.
+Un design system réduit à quelques composants (Button, Icon, et le Select expérimental), construit de bout en bout : contrat, tokens, code, tests, documentation, Figma, publication. Le code décide, Figma reçoit.
 
 | Chemin                               | Contenu                                                              |
 | ------------------------------------ | -------------------------------------------------------------------- |
 | `docs/contracts/button.md`           | Contrat du Button : **source de vérité** (API, états, accessibilité) |
+| `docs/contracts/select.md`           | Contrat du Select (expérimental) : API, formulaires, clavier         |
 | `docs/adr/`                          | Décisions d'architecture (Stencil, Lucide, tokens, versions)         |
 | `docs/journal.md`                    | Journal des difficultés et du temps                                  |
 | `packages/tokens/src/`               | Tokens DTCG : primitives → sémantiques (marque × schéma) → composant |
 | `packages/icons/`                    | Icônes Lucide (`icons.json`, `svg/`)                                 |
-| `packages/components/`               | Web Components Stencil (`onec-button`, `onec-icon`), stories, tests  |
+| `packages/components/`               | Web Components Stencil (`onec-button`, `onec-icon`, `onec-select`)   |
 | `packages/react`, `packages/angular` | Wrappers générés : ne jamais modifier `src/generated/`               |
-| `apps/`                              | Démos React et Angular                                               |
+| `apps/`                              | Démos React, Angular, Gatsby (rendu serveur), Angular + Ionic        |
 
 ## Utiliser le Button
 
@@ -36,6 +37,25 @@ Un design system réduit à un composant, le Button, construit de bout en bout :
 - Slots : libellé (obligatoire), `icon-start`, `icon-end`. Pas de bouton sans texte, pas de navigation (`href`).
 - Thème : `data-brand` (`b2c` · `b2b`) **et** `data-theme` (`light` · `dark`) posés ensemble sur le même conteneur.
 - React : `import { OnecButton, OnecIcon } from '@onec/react'`. Angular : `import { OnecButton, OnecIcon } from '@onec/angular'` (standalone).
+
+## Utiliser le Select (expérimental)
+
+```html
+<onec-select name="city" label="Ville" placeholder="Choisir une ville" required>
+  <option value="lyon">Lyon</option>
+  <option value="paris">Paris</option>
+</onec-select>
+```
+
+- Toujours un `label`. Un `<label for>` externe ne traverse pas le Shadow DOM : le composant recopie son texte en secours, sans suivre ses modifications. Ne pas s'appuyer dessus.
+- Options : enfants `<option>` (HTML, rendu serveur) ou propriété `options` (`{ value, label, disabled? }[]`) en React et Angular.
+- Événements : `onecChange` (`detail.value`), `onecBlur`. React : `onOnecChange`, `onOnecBlur`. Angular : `(onecChange)`.
+- Formulaire natif : `name`, `required`, reset et `<fieldset disabled>` fonctionnent comme un champ natif.
+- **React contrôlé** : `value` + `onOnecChange={(e) => setValue(e.detail.value)}`. Pour refuser un choix, `e.preventDefault()`. Avec une validation pilotée par l'app : `validation="manual"` et `invalid`.
+- **Angular Reactive Forms** : importer `OnecSelect` **et** `SelectValueAccessor` depuis `@onec/angular`, puis `formControlName`. Poser `validation="manual"` et `[invalid]="ctrl.invalid && ctrl.touched"`, `errorText` pour le message.
+- Champ facultatif : pas de `required`. Option désactivée : `disabled: true` dans `options`, ou attribut `disabled` sur l'`<option>`.
+- Tokens dans une app avec bundler : `import '@onec/tokens/css';` (React) ou `styles` d'`angular.json`.
+- Rendu serveur (Gatsby) : importer depuis `@onec/react/ssr` (voir `apps/gatsby-demo`).
 
 Données lisibles par machine, générées au build :
 

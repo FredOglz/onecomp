@@ -9,3 +9,6 @@ storybook-static/
 test-results/
 playwright-report/
 release/
+packages/components/hydrate/
+.cache/
+public/
