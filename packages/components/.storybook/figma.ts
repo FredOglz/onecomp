@@ -1,5 +1,5 @@
 // Liens vers le fichier Figma one-comp, la bibliothèque alimentée depuis le code (P7).
-// Plan Figma Pro : pas de Code Connect. Le lien code ↔ maquette passe par le panneau « Design »
+// Le lien code ↔ maquette passe par le panneau « Design »
 // de Storybook (@storybook/addon-designs) et par les liens « Ouvrir dans Figma » des pages de doc.
 
 export const FIGMA_FILE = 'https://www.figma.com/design/GXm5ZhXEjKeUpMraLaz49L/one-comp';
@@ -13,6 +13,10 @@ export const FIGMA_NODES = {
   buttonComponentSet: '16:2529',
   buttonDefault: '15:43',
   icons: '13:2',
+  selectPresentation: '66:128',
+  selectThemes: '66:339',
+  selectComponent: '65:128',
+  selectComponentSet: '64:462',
 } as const;
 
 export type FigmaNode = keyof typeof FIGMA_NODES;
